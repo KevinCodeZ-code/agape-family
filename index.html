@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGAPE FAMILY.</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #0a0a0a; color: #e6c87e; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        .card { background: #1a1a1a; border-radius: 20px; padding: 20px; margin-bottom: 20px; border: 1px solid #f5d742; }
+        h1, h2 { color: #f5d742; }
+        h1 { text-align: center; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; background: #2a2a2a; color: #e6c87e; border: 1px solid #f5d742; border-radius: 10px; }
+        button { background: #f5d742; color: #0a0a0a; padding: 10px 20px; border: none; border-radius: 25px; cursor: pointer; margin: 5px; font-weight: bold; }
+        button:hover { opacity: 0.8; }
+        .prayer-item { background: #2a2a2a; padding: 10px; margin: 10px 0; border-left: 4px solid #f5d742; border-radius: 10px; }
+        .announcement-box { background: #2a2a2a; padding: 15px; border-radius: 15px; border: 2px solid #f5d742; }
+        .admin-panel { display: none; margin-top: 15px; padding: 15px; border: 2px solid #f5d742; border-radius: 15px; }
+        .loading { text-align: center; padding: 20px; color: #b89a4b; }
+        footer { text-align: center; margin-top: 30px; color: #b89a4b; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #f5d742; }
+        th { color: #f5d742; }
+        
+        .leaders-section {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .leader-card {
+            text-align: center;
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 20px;
+            width: 200px;
+            border: 1px solid #f5d742;
+        }
+        .leader-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f5d742;
+            margin-bottom: 10px;
+            background: #3a3a3a;
+        }
+        .leader-name {
+            color: #f5d742;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .leader-title {
+            font-size: 0.9rem;
+            color: #b89a4b;
+        }
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #3a3a3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 10px;
+            border: 3px solid #f5d742;
+        }
+        .img-upload-btn { font-size: 0.7rem; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>AGAPE FAMILY </h1>
+        <p style="text-align:center;">"Love one another as I have loved you" — John 15:12</p>
+    </div>
+
+    <div class="card">
+        <h2 style="text-align:center;">Family Leaders</h2>
+        <div class="leaders-section">
+            <div class="leader-card">
+                <img id="maamaPhoto" class="leader-photo" src="" alt="Maama" onerror="this.style.display='none'; document.getElementById('maamaPlaceholder').style.display='flex';">
+                <div id="maamaPlaceholder" class="photo-placeholder" style="display:flex;"></div>
+                <div class="leader-name">Maama Priscilla</div>
+                <div class="leader-title">Mother of the Family</div>
+                <div id="maamaUploadBtn" class="admin-panel" style="display:none;">
+                    <button class="img-upload-btn" onclick="uploadPhoto('maama')">Change Photo</button>
+                </div>
+            </div>
+            <div class="leader-card">
+                <img id="paapaPhoto" class="leader-photo" src="" alt="Paapa" onerror="this.style.display='none'; document.getElementById('paapaPlaceholder').style.display='flex';">
+                <div id="paapaPlaceholder" class="photo-placeholder" style="display:flex;"></div>
+                <div class="leader-name">Paapa Clinton</div>
+                <div class="leader-title">Father of the Family</div>
+                <div id="paapaUploadBtn" class="admin-panel" style="display:none;">
+                    <button class="img-upload-btn" onclick="uploadPhoto('paapa')">Change Photo</button>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:15px; font-size:0.8rem;">Leading us in love and faith</p>
+    </div>
+    <div class="card">
+        <h2>Thursday Preparation</h2>
+        <div id="announcementDisplay" class="announcement-box">Loading...</div>
+        <div id="adminAnnouncePanel" class="admin-panel">
+            <textarea id="announcementInput" rows="3" placeholder="What should people prepare for Friday?"></textarea>
+            <button id="postAnnouncementBtn">Post Announcement</button>
+        </div>
+    </div>
+
+    <!-- Weekly Focus -->
+    <div class="card">
+        <h2>This Week's Focus</h2>
+        <div id="focusDisplay">Loading...</div>
+        <div id="adminFocusPanel" class="admin-panel">
+            <textarea id="focusInput" rows="2"></textarea>
+            <button id="saveFocusBtn">Save Focus</button>
+        </div>
+    </div>
+    <div class="card">
+        <h2>Weekly Rotation</h2>
+        <div id="rotationDisplay">Loading...</div>
+        <div id="adminRotationPanel" class="admin-panel">
+            <div id="rotationEditor"></div>
+            <button id="saveRotationBtn">Save Rotation</button>
+        </div>
+    </div>
+
+    <!-- Prayer Requests -->
+    <div class="card">
+        <h2>Family Prayer Requests</h2>
+        <form id="prayerForm">
+            <input type="text" id="prayerName" placeholder="Your name" required>
+            <textarea id="prayerText" rows="2" placeholder="Prayer request" required></textarea>
+            <button type="submit">Submit Prayer Request</button>
+            <button type="button" id="whatsappShareBtn">Share Prayers on WhatsApp</button>
+        </form>
+        <div id="prayerList">Loading prayers...</div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="card">
+        <h2>Countdown to Friday 7PM</h2>
+        <div id="countdown" style="font-size: 2rem; font-family: monospace;">--d --h --m --s</div>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="card">
+        <h2>Admin</h2>
+        <input type="password" id="adminPass" placeholder="Enter admin code">
+        <button id="adminLoginBtn">Login</button>
+        <div id="adminStatus"></div>
+    </div>
+
+    <footer>AGAPE FAMILY — Every Friday 5:30 pm -6 pm | Come and witness love!</footer>
+</div>
+
+<script>
+    const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbyLgOLhTtPwQOMaZ0JNqToRO1lzI7oU_a-bQfhFYiJJyHLiYMbYxT8UmVCPN11LqNAN/exec";
+    
+    const ADMIN_CODE = "agape2025";
+    let isAdmin = false;
+
+    async function loadPhotos() {
+        const result = await fetchSheet('getPhotos');
+        if (result.success && result.photos) {
+            // Update Maama photo
+            if (result.photos.maama && result.photos.maama !== "") {
+                const img = document.getElementById('maamaPhoto');
+                img.src = result.photos.maama;
+                img.style.display = 'block';
+                document.getElementById('maamaPlaceholder').style.display = 'none';
+            } else {
+                document.getElementById('maamaPhoto').style.display = 'none';
+                document.getElementById('maamaPlaceholder').style.display = 'flex';
+            }
+            
+            // Update Paapa photo
+            if (result.photos.paapa && result.photos.paapa !== "") {
+                const img = document.getElementById('paapaPhoto');
+                img.src = result.photos.paapa;
+                img.style.display = 'block';
+                document.getElementById('paapaPlaceholder').style.display = 'none';
+            } else {
+                document.getElementById('paapaPhoto').style.display = 'none';
+                document.getElementById('paapaPlaceholder').style.display = 'flex';
+            }
+        }
+    }
+    
+    window.uploadPhoto = async function(person) {
+        if (!isAdmin) {
+            alert('Only admin can change photos. Please login first.');
+            return;
+        }
+        const url = prompt(`Enter image URL for ${person === 'maama' ? 'Maama' : 'Paapa'}:`, "https://...");
+        if (url && url.startsWith('http')) {
+            await fetchSheet('updatePhoto', { person, url });
+            await loadPhotos();
+            document.getElementById('adminStatus').innerHTML = `${person === 'maama' ? 'Maama' : 'Paapa'}'s photo updated for EVERYONE!`;
+        } else if (url) {
+            alert('Please enter a valid URL starting with http:// or https://');
+        }
+    };
+    async function fetchSheet(action, data = {}) {
+        try {
+            const response = await fetch(GOOGLE_SHEETS_URL, {
+                method: 'POST',
+                mode: 'cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action, ...data })
+            });
+            return await response.json();
+        } catch (err) {
+            console.error(err);
+            return { success: false, error: err.message };
+        }
+    }
+    async function loadPrayers() {
+        const container = document.getElementById('prayerList');
+        container.innerHTML = '<div class="loading">Loading prayers...</div>';
+        const result = await fetchSheet('getPrayers');
+        if (result.success && result.prayers && result.prayers.length > 0) {
+            container.innerHTML = result.prayers.map(p => `
+                <div class="prayer-item">
+                    <strong>${escapeHtml(p.name)}</strong><br>
+                    ${escapeHtml(p.text)}<br>
+                    <small>📅 ${p.date}</small>
+                    ${isAdmin ? `<button onclick="deletePrayer('${p.id}')" style="margin-top:5px;">Delete</button>` : ''}
+                </div>
+            `).join('');
+        } else {
+            container.innerHTML = '<p>No prayer requests yet. Be the first!</p>';
+        }
+    }
+
+    window.deletePrayer = async (id) => {
+        if (!isAdmin) return;
+        await fetchSheet('deletePrayer', { id });
+        loadPrayers();
+    };
+
+    document.getElementById('prayerForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('prayerName').value.trim();
+        const text = document.getElementById('prayerText').value.trim();
+        if (!name || !text) return;
+        await fetchSheet('addPrayer', { name, text, date: new Date().toLocaleString() });
+        document.getElementById('prayerForm').reset();
+        loadPrayers();
+        alert('Prayer shared with family!');
+    });
+    async function loadFocus() {
+        const result = await fetchSheet('getFocus');
+        if (result.success && result.focus) {
+            document.getElementById('focusDisplay').innerHTML = `<div class="announcement-box">${escapeHtml(result.focus)}</div>`;
+            document.getElementById('focusInput').value = result.focus;
+        }
+    }
+
+    document.getElementById('saveFocusBtn')?.addEventListener('click', async () => {
+        const focus = document.getElementById('focusInput').value;
+        await fetchSheet('updateFocus', { focus });
+        loadFocus();
+        document.getElementById('adminStatus').innerHTML = '✅ Focus updated for everyone!';
+    });
+    async function loadAnnouncement() {
+        const result = await fetchSheet('getAnnouncement');
+        if (result.success && result.announcement) {
+            document.getElementById('announcementDisplay').innerHTML = escapeHtml(result.announcement);
+            document.getElementById('announcementInput').value = result.announcement;
+        }
+    }
+
+    document.getElementById('postAnnouncementBtn')?.addEventListener('click', async () => {
+        const announcement = document.getElementById('announcementInput').value;
+        await fetchSheet('updateAnnouncement', { announcement });
+        loadAnnouncement();
+        document.getElementById('adminStatus').innerHTML = '✅ Announcement posted for everyone!';
+    });
+    async function loadRotation() {
+        const result = await fetchSheet('getRotation');
+        if (result.success && result.rotation) {
+            let html = '<tr><tr><th>Week</th><th>Worship</th><th>Teaching</th><th>Prayer Focus</th></tr>';
+            result.rotation.forEach(w => {
+                html += `<tr><td>${escapeHtml(w.week)}</td><td>${escapeHtml(w.worship)}</td><td>${escapeHtml(w.teaching)}</td><td>${escapeHtml(w.prayerFocus)}</td></tr>`;
+            });
+            html += '</table>';
+            document.getElementById('rotationDisplay').innerHTML = html;
+            
+            if (isAdmin) {
+                let editor = '';
+                result.rotation.forEach((w, i) => {
+                    editor += `<div style="margin:10px 0; padding:10px; border:1px solid #f5d742; border-radius:10px;">
+                        <strong>${w.week}</strong><br>
+                        Worship: <input type="text" id="worship_${i}" value="${escapeHtml(w.worship)}" style="width:30%;"><br>
+                        Teaching: <input type="text" id="teaching_${i}" value="${escapeHtml(w.teaching)}" style="width:30%;"><br>
+                        Prayer Focus: <input type="text" id="prayerFocus_${i}" value="${escapeHtml(w.prayerFocus)}" style="width:40%;">
+                    </div>`;
+                });
+                document.getElementById('rotationEditor').innerHTML = editor;
+            }
+        }
+    }
+
+    document.getElementById('saveRotationBtn')?.addEventListener('click', async () => {
+        const rotation = [];
+        for (let i = 0; i < 4; i++) {
+            rotation.push({
+                week: `Week ${i+1}`,
+                worship: document.getElementById(`worship_${i}`)?.value || '',
+                teaching: document.getElementById(`teaching_${i}`)?.value || '',
+                prayerFocus: document.getElementById(`prayerFocus_${i}`)?.value || ''
+            });
+        }
+        await fetchSheet('updateRotation', { rotation });
+        loadRotation();
+        document.getElementById('adminStatus').innerHTML = 'Rotation updated for everyone!';
+    });
+    document.getElementById('whatsappShareBtn')?.addEventListener('click', async () => {
+        const result = await fetchSheet('getPrayers');
+        if (result.success && result.prayers && result.prayers.length) {
+            let msg = "*AGAPE FAMILY PRAYERS*\n\n";
+            result.prayers.slice(0, 10).forEach((p, i) => {
+                msg += `${i+1}. *${p.name}*: ${p.text}\n`;
+            });
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        } else {
+            alert('No prayers to share yet.');
+        }
+    });
+    document.getElementById('adminLoginBtn')?.addEventListener('click', () => {
+        const code = document.getElementById('adminPass').value;
+        if (code === ADMIN_CODE) {
+            isAdmin = true;
+            document.getElementById('adminAnnouncePanel').style.display = 'block';
+            document.getElementById('adminFocusPanel').style.display = 'block';
+            document.getElementById('adminRotationPanel').style.display = 'block';
+            document.getElementById('maamaUploadBtn').style.display = 'block';
+            document.getElementById('paapaUploadBtn').style.display = 'block';
+            document.getElementById('adminStatus').innerHTML = 'Admin mode active! You can update photos, rotation, focus, and announcements for everyone.';
+            loadRotation(); // reload with editor
+        } else {
+            document.getElementById('adminStatus').innerHTML = '❌ Wrong code.';
+        }
+    });
+    function getNextFriday() {
+        const now = new Date();
+        const friday = new Date(now);
+        friday.setDate(now.getDate() + ((5 - now.getDay() + 7) % 7));
+        friday.setHours(19, 0, 0, 0);
+        if (friday <= now) friday.setDate(friday.getDate() + 7);
+        return friday;
+    }
+    
+    function updateCountdown() {
+        const diff = getNextFriday() - new Date();
+        if (diff <= 0) {
+            document.getElementById('countdown').innerHTML = "🎉 It's Fellowship Time! 🎉";
+            return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('countdown').innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+    }
+    
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+    }
+    loadPhotos();
+    loadPrayers();
+    loadFocus();
+    loadAnnouncement();
+    loadRotation();
+</script>
+
+</body>
+</html>
